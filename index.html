@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RESUME KHAIRIL IMAN</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>WELCOME TO MY RESUME</h1>
+      <p>UiTM STUDENT | khairilimann05@gmail.com | +60 19-459 2445</p>
+    </div>
+
+    <nav class="nav-buttons">
+      <a class="nav-btn active" href="index.html">Home</a>
+      <a class="nav-btn" href="skills.html">Skills</a>
+      <a class="nav-btn" href="education.html">Education</a>
+      <a class="nav-btn" href="family.html">Family</a>
+      <a class="nav-btn" href="gallery.html">Gallery</a>
+    </nav>
+
+    <div class="content">
+      <section id="home">
+        <div class="datetime-music-bar">
+          <div class="datetime-display">
+            <div class="time" id="timeDisplay">00:00:00</div>
+            <div class="date" id="dateDisplay">Loading...</div>
+          </div>
+          <div class="music-player">
+            <div class="music-controls">
+              <button class="music-btn music-btn-small" onclick="prevSong()" title="Previous Song">⏮️</button>
+              <button class="music-btn" onclick="togglePlay()" id="playBtn">▶️</button>
+              <button class="music-btn music-btn-small" onclick="nextSong()" title="Next Song">⏭️</button>
+              <div class="music-info"><div id="songTitle">🎵 Fall In Love Again</div></div>
+            </div>
+            <div class="volume-control">
+              <span style="color:white;">🔊</span>
+              <input type="range" class="volume-slider" min="0" max="100" value="50" onchange="changeVolume(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="home-layout" style="margin-top:50px;">
+          <div class="home-top-section">
+            <div class="profile-card">
+              <div class="profile-header"><span class="status-badge">STUDENT</span></div>
+              <img src="PROFILE PIC.jpg" alt="Profile Picture" class="profile-image-card">
+              <h2 class="profile-name">KHAIRIL IMAN</h2>
+              <p class="profile-subtitle">STUDENT (UiTM)</p>
+              <div class="social-links-home">
+                <a href="https://www.instagram.com/khairil.imn?igsh=aDFjbmRkbmhhZjF4" target="_blank" class="social-btn instagram-btn"><span class="social-icon">👥</span> Instagram</a>
+                <a href="https://www.facebook.com/share/1KsU9MfqST/?mibextid=wwXIfr" target="_blank" class="social-btn facebook-btn"><span class="social-icon">👥</span> Facebook</a>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3 class="info-title">BIODATA</h3>
+              <table class="info-table">
+                <tr><td class="label">1.AGE</td><td class="value">20</td></tr>
+                <tr><td class="label">2.ADDRESS</td><td class="value">UiTM Campus Segamat, Johor, Malaysia</td></tr>
+                <tr><td class="label">3.E-MAIL</td><td class="value">khairilimann05@gmail.com</td></tr>
+                <tr><td class="label">4.PHONE</td><td class="value">+60 19-459 2445</td></tr>
+                <tr><td class="label">5.COURSE</td><td class="value">Diploma in Information Management</td></tr>
+                <tr><td class="label">6.GRADUATION</td><td class="value"><span class="graduation-badge">📅 Expected 2026</span></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="about-card-full">
+            <h3>About Me</h3>
+            <p>Hello everyone! I am a full-time student at UiTM campus Segamat. I am currently learning about coding such as VSS, programming, and web development. Not only that, I also have communication skills and other soft skills. With a strong background in education and a love for continuous learning, I strive to make a positive impact through my work.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="imageModal" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center;">
+    <button onclick="closeImage()" aria-label="Close image" style="position:absolute; top:20px; right:40px; color:#fff; font-size:40px; cursor:pointer; background:transparent; border:none;">&times;</button>
+    <img id="modalImage" style="max-width:90%; max-height:90%; object-fit:contain;" alt="Enlarged image">
+  </div>
+
+  <audio id="bgMusic" loop><source src="fall.mp3" type="audio/mpeg"></audio>
+
+  <script>
+    // Modal
+    function openImage(src) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImage').src = src;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeImage() {
+      const modal = document.getElementById('imageModal');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+      document.getElementById('modalImage').src = '';
+    }
+    document.getElementById('imageModal').addEventListener('click', function(e){
+      if (e.target === this) closeImage();
+    });
+
+    // Audio controls
+    const audio = document.getElementById('bgMusic');
+    let isPlaying = false;
+    audio.volume = 0.5;
+    function togglePlay(){
+      const playBtn = document.getElementById('playBtn');
+      if(isPlaying){ audio.pause(); playBtn.textContent='▶️'; isPlaying=false; }
+      else { audio.play(); playBtn.textContent='⏸️'; isPlaying=true; }
+    }
+    function prevSong(){ alert('Previous song - implement playlist'); }
+    function nextSong(){ alert('Next song - implement playlist'); }
+    function changeVolume(v){ audio.volume = v/100; }
+
+    // Date/time
+    function updateDateTime(){
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0'), m = String(now.getMinutes()).padStart(2,'0'), s = String(now.getSeconds()).padStart(2,'0');
+      const timeEl = document.getElementById('timeDisplay'), dateEl = document.getElementById('dateDisplay');
+      if(timeEl) timeEl.textContent = `${h}:${m}:${s}`;
+      if(dateEl) dateEl.textContent = now.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    }
+    setInterval(updateDateTime,1000); updateDateTime();
+  </script>
+</body>
+</html>

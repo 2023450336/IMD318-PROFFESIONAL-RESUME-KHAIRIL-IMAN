@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESUME KHAIRIL IMAN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            min-height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(150deg, #1e3c72 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 30px;
+            text-align: center;
+            overflow: hidden; /* ensure only the heading scrolls and page doesn't shift */
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: scrollLeftToRight 8s linear infinite;
+            white-space: nowrap;
+        }
+
+        /* Fixed marquee keyframes */
+        @keyframes scrollLeftToRight {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            background: #f8f9fa;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 50px;
+            padding: 7px;
+            background: #e9ecef;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s;
+            color: #495057;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            background: #dee2e6;
+        }
+
+        .nav-btn.active {
+            background: black;
+            color: #667eea;
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+        }
+
+        .content {
+            flex: 1;
+            padding: 50px 80px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        #home {
+            background-image: url(mountain.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top:0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.65);
+            z-index: 0;
+        }
+
+        #home > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .datetime-music-bar {
+            background: linear-gradient(135deg, #1e3c72 0%, #764ba2 100%);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .datetime-display {
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .datetime-display .time {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .datetime-display .date {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .music-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: white;
+            border: none;
+            width: 85px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .music-btn-small {
+            width: 38px;
+            height: 38px;
+            font-size: 1.1em;
+        }
+
+        .music-info {
+            color: white;
+            font-size: 1em;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.3);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .home-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .home-top-section {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: silver;
+            border-radius: 20px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            margin-bottom: 30px;
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .profile-image-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: block;
+            object-fit: cover;
+            border: 6px solid #f8f9fa;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-name {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .profile-subtitle {
+            color: #667eea;
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .social-links-home {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .instagram-btn {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .facebook-btn {
+            background: #1877f2;
+            color: white;
+        }
+
+        .social-icon {
+            font-size: 1.3em;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .info-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+        }
+
+        .info-table tr {
+            transition: transform 0.2s;
+        }
+
+        .info-table tr:hover {
+            transform: translateX(5px);
+        }
+
+        .info-table td {
+            padding: 18px 25px;
+            background: #f8f9fa;
+            border: none;
+        }
+
+        .info-table td.label {
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1.2px;
+            width: 180px;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .info-table td.value {
+            color: #666;
+            font-size: 1.05em;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .graduation-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 1em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .about-card-full {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .about-card-full h3 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .about-card-full p {
+            color: #666;
+            line-height: 1.9;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1.9fr));
+            gap: 35px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.5em;
+        }
+
+        .skill-card p {
+            color: #666;
+            font-size: 1.05em;
+        }
+
+        .skill-level {
+            background: #ddd;
+            height: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .education-timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .education-item {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .education-item:hover {
+            transform: translateX(15px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -58px;
+            top: 45px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 5px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .education-item h3 {
+            color: #667eea;
+            font-size: 1.7em;
+            margin-bottom: 15px;
+        }
+
+        .education-logo {
+            width: 90px;
+            height: 90px;
+            float: right;
+            border-radius: 12px;
+            object-fit: contain;
+            background: white;
+            padding: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .education-item .year {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #e9ecef;
+            padding: 8px 20px;
+            border-radius: 25px;
+        }
+
+        .education-item .location {
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .education-item p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+        }
+
+        .family-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 45px 35px;
+            border-radius: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .family-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 50px rgba(252, 182, 159, 0.4);
+        }
+
+        .family-card:hover .family-photo {
+            transform: scale(1.2);
+        }
+
+        .family-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: block;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .family-card h3 {
+            color: #d84315;
+            margin-bottom: 12px;
+            font-size: 1.5em;
+        }
+
+        .family-card p {
+            color: #666;
+            font-size: 1.05em;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(102, 126, 234, 0.9), transparent);
+            padding: 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.4em;
+            margin-bottom: 8px;
+        }
+
+        .gallery-overlay p {
+            color: white;
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 1200px) {
+            .content {
+                padding: 50px 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .nav-btn {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+
+            .home-top-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .info-table td.label {
+                width: 120px;
+                font-size: 0.75em;
+            }
+
+            .info-table td.value {
+                font-size: 0.95em;
+            }
+
+            .education-timeline {
+                padding-left: 30px;
+            }
+
+            .education-item::before {
+                left: -38px;
+            }
+
+            .datetime-music-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .music-player {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<body>
+    <body>
+ <div class="container">
+        <div class="header">
+            <h1>WELCOME TO MY RESUME</h1>
+            <p>UiTM STUDENT | khairilimann05@gmail.com | +60 19-459 2445</p>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+            <button class="nav-btn" onclick="showSection('education')">Education</button>
+            <button class="nav-btn" onclick="showSection('family')">Family</button>
+            <button class="nav-btn" onclick="showSection('gallery')">Gallery</button>
+        </div>
+
+        <div class="content">
+            <div id="home" class="section active">
+                <div class="datetime-music-bar">
+                    <div class="datetime-display">
+                        <div class="time" id="timeDisplay">00:00:00</div>
+                        <div class="date" id="dateDisplay">Loading...</div>
+                    </div>
+                    <div class="music-player">
+                        <div class="music-controls">
+                            <button class="music-btn music-btn-small" onclick="prevSong()" title="Previous Song">⏮️</button>
+                            <button class="music-btn" onclick="togglePlay()" id="playBtn">▶️</button>
+                            <button class="music-btn music-btn-small" onclick="nextSong()" title="Next Song">⏭️</button>
+                            <div class="music-info">
+                                <div id="songTitle">🎵 Fall In Love Again</div>
+                            </div>
+                        </div>
+                        <div class="volume-control">
+                            <span style="color: white;">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50" onchange="changeVolume(this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-layout" style="margin-top: 50px;">
+                    <div class="home-top-section">
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <span class="status-badge">STUDENT</span>
+                            </div>
+                            <img src="PROFILE PIC.jpg" alt="Profile Picture" class="profile-image-card">
+                            <h2 class="profile-name">KHAIRIL IMAN</h2>
+                            <p class="profile-subtitle">STUDENT (UiTM)</p>
+                            
+                            <div class="social-links-home">
+                                <a href="https://www.instagram.com/khairil.imn?igsh=aDFjbmRkbmhhZjF4" target="_blank" class="social-btn instagram-btn">
+                                    <span class="social-icon">👥</span>
+                                    Instagram
+                                </a>
+                                <a href="https://www.facebook.com/share/1KsU9MfqST/?mibextid=wwXIfr" target="_blank" class="social-btn facebook-btn">
+                                    <span class="social-icon">👥</span>
+                                    Facebook
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3 class="info-title">BIODATA</h3>
+                            <table class="info-table">
+                                <tr>
+                                    <td class="label">1.AGE</td>
+                                    <td class="value">20</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">2.ADDRESS</td>
+                                    <td class="value">UiTM Campus Segamat, Johor, Malaysia</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">3.E-MAIL</td>
+                                    <td class="value">khairilimann05@gmail.com</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">4.PHONE</td>
+                                    <td class="value">+60 19-459 2445</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">5.COURSE</td>
+                                    <td class="value">Diploma in Information Management</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">6.GRADUATION</td>
+                                    <td class="value">
+                                        <span class="graduation-badge">📅 Expected 2026</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="about-card-full">
+                        <h3>About Me</h3>
+                        <p>
+                            Hello everyone! I am a full-time student at UiTM campus Segamat. I am currently learning about coding such as VSS, programming, and web development. Not only that, I also have communication skills and other soft skills. With a strong background in education and a love for continuous learning, I strive to make a positive impact through my work.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+    <style>
+        .top-nav-bar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .quick-nav-links button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</div>            <div id="skills" class="section">
+                <h2 class="section-title">My Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS</p>
+                        <div class="skill-level">
+                            <div class="skill-progress" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3>Graphic Design</h3>
+                        <p>Canva, Adobe</p>
+                        <div class="skill-level">
+                            <div class="skill-progress" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📱</div>
+                        <h3>Communication</h3>
+                        <p>Teamwork, Leadership</p>
+                        <div class="skill-level">
+                            <div class="skill-progress" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <h3>Project Management</h3>
+                        <p>Planning, Execution</p>
+                        <div class="skill-level">
+                            <div class="skill-progress" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           <div id="education" class="section">
+    <h2 class="section-title">Education Background</h2>
+    <div class="education-timeline">
+        <div class="education-item">
+            <img src="sk.jpg" alt="Primary School Logo" class="education-logo">
+            <h3>PRIMARY SCHOOL</h3>
+            <span class="year">2012 - 2017</span>
+            <p class="location">
+                <a href="https://www.google.com/maps/search/?api=1&query=SK+Desa+Aman+Sungai+Buloh+Selangor" target="_blank" style="color: #007bff; text-decoration: none;">
+                    📍 SK Desa Aman - Sungai Buloh, Selangor
+                </a>
+            </p>
+            <p>At this school my age was 7 years old and i finish this school at 12 years old. I were taking UPSR examination at this school. It has a lot of sweet memory for me and also at the same time teaching me a lot of things.</p>
+        </div>
+        <div class="education-item">
+            <img src="smksu.jpg" alt="High School Logo" class="education-logo">
+            <h3>HIGH SCHOOL</h3>
+            <span class="year">2018 - 2023</span>
+            <p class="location">
+                <a href="https://www.google.com/maps/search/?api=1&query=SMK+Saujana+Utama+Sungai+Buloh+Selangor" target="_blank" style="color: #007bff; text-decoration: none;">
+                    📍 SMK Saujana Utama - Sungai Buloh, Selangor
+                </a>
+            </p>
+            <p>I finish this school when i was 17 years old. There is a lot of memory that I cant forget because i learned a lot from this school . I take my SPM Examination here and luckyly my result was actualy pretty good.</p>
+        </div>
+        <div class="education-item">
+            <img src="uitm.jpg" alt="UiTM Logo" class="education-logo">
+            <h3>DIPLOMA IN INFORMATION MANAGEMENT</h3>
+            <span class="year">2023 - 2026</span>
+            <p class="location">
+                <a href="https://www.google.com/maps/search/?api=1&query=UiTM+Segamat+Johor" target="_blank" style="color: #007bff; text-decoration: none;">
+                    📍 Uitm Segamat
+                </a>
+            </p>
+            <p>This is my current university now. It is very interesting for me because this is my first time to stay away from my family.At this universit, my course are learning about various professional development courses in web development, design, and project management.This is my last year here, and I am very gratefull for everything that happened here.</p>
+   
+                    </div>
+                </div>
+            </div>
+
+            <div id="family" class="section">
+                <h2 class="section-title">My Family</h2>
+                <div class="family-grid">
+                    <div class="family-card">
+                        <img src="BAPAK.jpg" alt="Father" class="family-photo">
+                        <h3>ROSLAN</h3>
+                        <p>Father</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="MAK.jpg" alt="Mother" class="family-photo">
+                        <h3>MARINA</h3>
+                        <p>Mother</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="BADER.jpg" alt="Brother" class="family-photo">
+                        <h3>KHAIRUL IZAD</h3>
+                        <p>Brother</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="KAK.jpg" alt="Sister" class="family-photo">
+                        <h3>INTAN EIRYANI SAFIA</h3>
+                        <p>Sister</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="MILO.jpg" alt="Family Member 5" class="family-photo">
+                        <h3>MILO</h3>
+                        <p>MY FIRST CAT</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="BEBO.jpg" alt="Family Member 6" class="family-photo">
+                        <h3>BEBO</h3>
+                        <p>MY SECOND CAT</p>
+                    </div>
+                    <div class="family-card">
+                        <img src="fam.jpg" alt="Family Member 7" class="family-photo">
+                        <h3>FAMILY</h3>
+                        <p>MY FAMILY PICTURE</p>
+                    </div>
+                </div>
+            </div>
+
+<!-- Gallery Section -->
+<div id="gallery" class="section">
+    <h2 class="section-title">My Gallery</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item" onclick="openImage('beach.jpg')">
+            <img src="beach.jpg" alt="Gallery Image 1" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 1</h3>
+                <p>18<sup>th</sup>.11.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('sand.jpg')">
+            <img src="sand.jpg" alt="Gallery Image 2" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 2</h3>
+                <p>24<sup>th</sup>.1.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA3.jpg')">
+            <img src="GAMBA3.jpg" alt="Gallery Image 3" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 3</h3>
+                <p>17<sup>th</sup>.4.2024</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA4.jpg')">
+            <img src="GAMBA4.jpg" alt="Gallery Image 4" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 4</h3>
+                <p>17<sub>th</sub>.4.2024</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('flower.jpg')">
+            <img src="flower.jpg" alt="Gallery Image 5" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 5</h3>
+                <p>16<sub>th</sub>.2.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA6.jpg')">
+            <img src="GAMBA6.jpg" alt="Gallery Image 6" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 6</h3>
+                <p>10<sub>th</sub>.6.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA7.jpg')">
+            <img src="GAMBA7.jpg" alt="Gallery Image 7" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 7</h3>
+                <p>14<sup>th</sup>.10.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA8.jpg')">
+            <img src="GAMBA8.jpg" alt="Gallery Image 8" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 8</h3>
+                <p>18<sup>th</sup>.11.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA9.jpg')">
+            <img src="GAMBA9.jpg" alt="Gallery Image 9" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 9</h3>
+                <p>25<sup>th</sup>.9.2025</p>           </div>
+    </div>
+</div>
+<!-- Modal for viewing images -->
+<div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center;">
+    <span onclick="closeImage()" style="position:absolute; top:20px; right:40px; color:#fff; font-size:40px; cursor:pointer;">&times;</span>
+    <img id="modalImage" style="max-width:90%; max-height:90%; object-fit:contain;">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById('imageModal').style.display = 'flex';
+    document.getElementById('modalImage').src = src;
+}
+
+function closeImage() {
+    document.getElementById('imageModal').style.display = 'none';
+}
+
+// Close modal when clicking outside the image
+document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeImage();
+    }
+});
+</script>
+                        </div>
+                    </div>
+                 </div>
+              </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="fall.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Audio Player Variables
+        let audio = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        // Initialize audio volume
+        audio.volume = 0.5;
+
+        // Toggle Play/Pause
+        function togglePlay() {
+            const playBtn = document.getElementById('playBtn');
+            if (isPlaying) {
+                audio.pause();
+                playBtn.textContent = '▶️';
+                isPlaying = false;
+            } else {
+                audio.play();
+                playBtn.textContent = '⏸️';
+                isPlaying = true;
+            }
+        }
+
+        // Placeholder functions for prev/next song
+        function prevSong() {
+            alert('Previous song feature - Add your playlist here!');
+        }
+
+        function nextSong() {
+            alert('Next song feature - Add your playlist here!');
+        }
+
+        // Change Volume
+        function changeVolume(value) {
+            audio.volume = value / 100;
+        }
+
+        // Update Time and Date
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format time
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            
+            // Format date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', options);
+            
+            // Update display
+            document.getElementById('timeDisplay').textContent = timeString;
+            document.getElementById('dateDisplay').textContent = dateString;
+        }
+
+        // Update time every second
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // Initial call
+
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active state from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Highlight active button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

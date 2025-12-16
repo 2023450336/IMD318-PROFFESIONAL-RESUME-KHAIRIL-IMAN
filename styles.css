@@ -1,0 +1,774 @@
+/* ...existing code... */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);min-height:100vh;overflow-x:hidden}
+.container{width:100vw;min-height:100vh;background:white;display:flex;flex-direction:column}
+.header{background:linear-gradient(150deg,#1e3c72 0%,#764ba2 100%) !important;color:white !important;height:140px;padding:0 30px !important;display:flex !important;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;overflow:hidden;position:relative;z-index:2}
+.header h1{font-size:2.4rem;margin:0;line-height:1.05;text-shadow:2px 2px 4px rgba(0,0,0,0.2);display:block;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;animation:header-marquee 12s linear infinite;will-change:transform}
+.header.no-marquee h1{animation:none !important;white-space:normal;text-overflow:clip}
+.header p{margin:4px 0 0 0;font-size:1rem;line-height:1.2;color:#fff;z-index:3;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Fix: ensure header has enough vertical space and contact line is visible */
+.header {
+  /* give slightly more room below the marquee so the contact line is not clipped */
+  padding-bottom: 44px !important;
+  /* keep existing visual and clipping for marquee */
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  display: block !important;         /* ensure heading occupies its own line */
+  line-height: 1.05 !important;
+  margin: 0 0 6px 0 !important;       /* small gap below heading */
+  will-change: transform;
+}
+
+.header p {
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;             /* keep contact line above animated text */
+  margin-top: 6px !important;
+  line-height: 1.2 !important;
+  font-size: 1.05em !important;
+}
+
+/* Nav (restored look from RESUME.html) */
+.nav-buttons{display:flex;justify-content:center;gap:0;background:#f8f9fa;padding:0;flex-wrap:wrap}
+.nav-btn{flex:1;min-width:50px;padding:7px;background:#e9ecef;border:none;font-size:1.1em;font-weight:600;cursor:pointer;transition:all .5s;color:#495057;position:relative}
+.nav-btn:hover{background:#dee2e6}
+.nav-btn.active{background:black;color:#667eea}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#667eea}
+
+/* Content container */
+.content{flex:1;padding:50px 80px;max-width:1400px;width:100%;margin:0 auto}
+
+/* Home hero */
+#home{position:relative;background-image:url('mountain.jpg');background-size:cover;background-position:center;background-attachment:fixed}
+#home::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.65);z-index:0}
+#home>*{position:relative;z-index:1}
+
+/* Date/music bar */
+.datetime-music-bar{background:linear-gradient(135deg,#1e3c72 0%,#764ba2 100%);padding:25px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.datetime-display{color:white;font-size:1.2em;font-weight:600;text-shadow:1px 1px 3px rgba(0,0,0,.3)}
+.datetime-display .time{font-size:1.5em;margin-bottom:5px}
+
+/* Music */
+.music-player{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.2);padding:10px 18px;border-radius:50px;backdrop-filter:blur(10px);max-width:640px;min-width:0;flex:0 1 auto}
+.music-btn{background:white;border:none;width:85px;height:45px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3em;transition:all .3s;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.music-btn-small{width:38px;height:38px;font-size:1.1em}
+.volume-slider{width:100px;height:5px;border-radius:5px;background:rgba(255,255,255,.3);outline:none;-webkit-appearance:none}
+.volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:white;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+
+/* Home layout */
+.home-layout{display:flex;flex-direction:column;gap:40px}
+.home-top-section{display:grid;grid-template-columns:350px 1fr;gap:40px;align-items:start}
+
+/* Profile */
+.profile-card{background:silver;border-radius:20px;padding:45px 35px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.1)}
+.profile-header{margin-bottom:30px}
+.status-badge{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:10px 25px;border-radius:25px;font-size:.9em;font-weight:600;letter-spacing:1.5px}
+.profile-image-card{width:200px !important;height:200px !important;border-radius:50% !important;object-fit:cover !important;display:block !important;margin:0 auto 30px;object-fit:cover;border:6px solid #f8f9fa;box-shadow:0 10px 30px rgba(102,126,234,.3)}
+.profile-name{font-size:2em;color:#333;margin-bottom:12px;font-weight:700}
+.profile-subtitle{color:#667eea;font-size:1.1em;font-weight:500;margin-bottom:30px}
+.social-links-home{display:flex;flex-direction:column;gap:15px}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:600;font-size:1em;transition:all .3s;box-shadow:0 5px 15px rgba(0,0,0,.1);color:white}
+.instagram-btn{background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)}
+.facebook-btn{background:#1877f2}
+
+/* Info card */
+.info-card{background:white;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.1)}
+.info-title{font-size:2em;color:#333;margin-bottom:30px;font-weight:700;border-bottom:3px solid #667eea;padding-bottom:15px}
+.info-table{width:100%;border-collapse:separate;border-spacing:0 15px}
+.info-table td{padding:18px 25px;background:#f8f9fa;border:none}
+.info-table td.label{font-weight:700;color:#667eea;text-transform:uppercase;font-size:.9em;letter-spacing:1.2px;width:180px;border-radius:10px 0 0 10px}
+.info-table td.value{color:#666;font-size:1.05em;border-radius:0 10px 10px 0}
+.graduation-badge{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:8px 18px;border-radius:20px;font-size:1em;font-weight:600;display:inline-block}
+
+/* About */
+.about-card-full{background:white;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.1);width:100%}
+.about-card-full h3{font-size:2em;color:#333;margin-bottom:25px;font-weight:700;border-bottom:3px solid #667eea;padding-bottom:15px}
+.about-card-full p{color:#666;line-height:1.9;font-size:1.1em;text-align:justify}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px}
+.skill-card{background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);padding:45px;border-radius:20px;text-align:center;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.skill-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(102,126,234,.4)}
+.skill-icon{font-size:3.5em;margin-bottom:20px}
+.skill-card h3{color:#667eea;margin-bottom:12px;font-size:1.5em}
+.skill-card p{color:#666;font-size:1.05em}
+.skill-level{background:#ddd;height:12px;border-radius:10px;margin-top:20px;overflow:hidden}
+.skill-progress{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);border-radius:10px;transition:width 1s ease}
+
+/* Education */
+.education-timeline{position:relative;padding-left:50px}
+.education-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#667eea,#764ba2)}
+.education-item{background:#f8f9fa;padding:40px;border-radius:20px;margin-bottom:40px;position:relative;transition:transform .3s,box-shadow .3s}
+.education-item:hover{transform:translateX(15px);box-shadow:0 15px 40px rgba(102,126,234,.2)}
+.education-item::before{content:'';position:absolute;left:-58px;top:45px;width:22px;height:22px;border-radius:50%;background:#667eea;border:5px solid white;box-shadow:0 0 0 3px #667eea}
+.education-logo{width:90px;height:90px;float:right;border-radius:12px;object-fit:contain;background:white;padding:12px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.education-item .year{color:#764ba2;font-weight:bold;font-size:1.2em;margin-bottom:12px;display:inline-block;background:#e9ecef;padding:8px 20px;border-radius:25px}
+.education-item .location{color:#666;font-weight:600;margin-bottom:15px;font-size:1.05em}
+.education-item p{color:#666;line-height:1.8;font-size:1.05em}
+
+/* Family */
+.family-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1200px;margin:0 auto;justify-items:center}
+.family-card{background:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%);padding:45px 35px;border-radius:25px;text-align:center;transition:transform .3s,box-shadow .3s;cursor:pointer;max-width:260px;width:100%}
+.family-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 20px 50px rgba(252,182,159,.35)}
+.family-photo{width:140px !important;height:140px !important;max-width:none !important;aspect-ratio:1/1 !important;object-fit:cover !important;border-radius:50% !important;display:block !important;margin:0 auto 25px;object-fit:cover;border:5px solid white;box-shadow:0 5px 15px rgba(0,0,0,.2);transition:transform .3s}
+.family-card img{width:140px !important;height:140px !important;object-fit:cover !important;border-radius:50% !important;display:block !important;}
+.family-card h3{color:#d84315;margin:0 0 8px;font-size:1.15em}
+.family-card p{color:#666;margin:0;font-size:1em}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px}
+.gallery-item{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.gallery-item:hover{transform:scale(1.05);box-shadow:0 20px 50px rgba(102,126,234,.4)}
+.gallery-img{width:100%;height:300px;object-fit:cover;display:block}
+.gallery-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(102,126,234,.9),transparent);padding:25px;transform:translateY(100%);transition:transform .3s}
+.gallery-item:hover .gallery-overlay{transform:translateY(0)}
+.gallery-overlay h3{color:white;font-size:1.4em;margin-bottom:8px}
+.gallery-overlay p{color:white;font-size:1em;opacity:.95}
+
+/* Sections */
+.section{display:none;animation:fadeIn .5s}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Responsive */
+@media(max-width:1200px){.content{padding:50px 60px}}
+@media(max-width:768px){
+  .header { height: 120px; }
+  .header h1 { font-size: 1.8rem; max-width: 92%; }
+  .header p { font-size: 0.95rem; }
+  .content{padding:30px 20px}
+  .nav-btn{font-size:.9em;padding:15px 10px}
+  .home-top-section{grid-template-columns:1fr;gap:30px}
+  .info-table td.label{width:120px;font-size:.75em}
+  .education-timeline{padding-left:30px}
+  .education-item::before{left:-38px}
+  .datetime-music-bar{flex-direction:column;text-align:center}
+  .music-player{flex-wrap:wrap;justify-content:center}
+  .family-grid{grid-template-columns:repeat(2,1fr);max-width:720px}
+}
+@media(max-width:480px){
+  .header { height: 110px; }
+  .header h1 { font-size: 1.4rem; max-width: 90%; }
+  .header p { font-size: 0.9rem; white-space: nowrap; }
+  .family-grid{grid-template-columns:1fr;max-width:420px}
+  .family-photo{width:120px;height:120px;margin-bottom:18px;border-width:4px}
+}
+
+/* --- Fix: disable header marquee (page moving) and stabilize header --- */
+/*.header h1 {
+  /!* Previously animated (marquee). Disable by default so header is static. *!/
+  animation: none;
+  white-space: normal;
+}*/
+
+/* --- Fix: music container layout and controls --- */
+/* Ensure datetime area and music player don't force horizontal overflow */
+.datetime-music-bar {
+  padding: 18px 24px;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Keep date/time compact */
+.datetime-display {
+  min-width: 160px;
+  flex: 0 0 auto;
+  text-align: left;
+}
+
+/* Constrain music player so it won't push layout */
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.2);
+  padding: 10px 18px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  max-width: 640px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* Controls stay compact and allow truncation of title */
+.music-controls { display:flex; gap:8px; align-items:center; flex: 0 0 auto; }
+.music-info { overflow: hidden; max-width: 220px; white-space: nowrap; text-overflow: ellipsis; color: #fff; font-weight:600; }
+
+/* Slightly smaller buttons to fit the container and avoid circular overflow */
+.music-btn {
+  width: 60px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 1.05em;
+}
+.music-btn-small { width:34px; height:34px; font-size:1em; }
+
+/* Volume control small on mobile */
+.volume-slider { width: 120px; max-width: 30vw; }
+
+/* Ensure modal / other elements not affected */
+#home { /* keep hero unchanged but avoid causing shift */ position: relative; }
+
+/* Responsive tweak */
+@media (max-width: 600px) {
+  .datetime-display { min-width: 120px; font-size: 0.95em; }
+  .music-player { max-width: 100%; padding: 8px; gap:8px; }
+  .music-info { max-width: 140px; }
+  .music-btn { width:50px; height:34px; }
+}
+
+/* --- Fix: marquee only for header text; stop whole-page movement --- */
+.header {
+  overflow: hidden;            /* clip animated text so it doesn't create horizontal scroll */
+  position: relative;
+}
+.header h1 {
+  display: inline-block;       /* animate the text inside clipped header */
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: header-marquee 8s linear infinite;
+  text-overflow: clip;
+}
+@keyframes header-marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* --- Home header marquee: clip and animate only the heading --- */
+.header {
+  overflow: hidden;        /* clip the animated text so page doesn't move */
+  position: relative;
+}
+.header h1 {
+  display: inline-block;   /* animate inside clipped header */
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: header-marquee 8s linear infinite;
+  text-overflow: clip;
+}
+
+/* marquee keyframes: move left across the header */
+@keyframes header-marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* --- Music player fixes: constrain title and avoid layout shifts --- */
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.2);
+  padding: 10px 18px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  max-width: 640px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.music-controls { display:flex; gap:12px; align-items:center; flex: 0 0 auto; }
+.music-info {
+  color: white;
+  font-size: 1em;
+  font-weight: 600;
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ensure buttons match RESUME dimensions and remain stable */
+.music-btn { width:85px; height:45px; border-radius:50%; font-size:1.3em; }
+.music-btn-small { width:38px; height:38px; font-size:1.1em; }
+
+/* responsive adjustments */
+@media (max-width: 600px) {
+  .music-player { max-width: 100%; padding: 8px 12px; gap:8px; }
+  .music-info { max-width: 140px; font-size:0.95em; }
+  .music-btn { width:60px; height:38px; }
+}
+
+/* Ensure no later rule disables header animation */
+.header h1[style], .header h1 {
+  /* keep animation enabled unless explicitly removed by you */
+  animation-play-state: running !important;
+}
+
+/* --- Changes: disable marquee for non-home headers & ensure section-title styling --- */
+.header.no-marquee h1 {
+  animation: none !important;
+  white-space: normal;
+}
+.section-title {
+  text-align: center;
+  color: #667eea;
+  margin: 24px 0 40px;
+}
+
+/* --- Updated: bigger, tighter, neater section titles (applies to Skills / Education / Family / Gallery) --- */
+.section-title {
+  font-size: 2.8em;       /* larger heading */
+  color: #667eea;
+  margin: 8px 0 24px;     /* small gap above, moderate below */
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.05;
+}
+
+/* Slightly smaller on tablets/phones to keep layout neat */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.9em;
+    margin: 6px 0 20px;
+  }
+}
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.6em;
+    margin: 6px 0 18px;
+  }
+}
+/* --- End updated block --- */
+
+/* --- enable marquee for header and prevent page shift --- */
+.header {
+  overflow: hidden !important;
+  position: relative;
+}
+.header h1 {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  margin: 0 auto;
+  animation: header-marquee 12s linear infinite !important;
+  transform: translateX(100%);
+}
+@keyframes header-marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Ensure no horizontal scroll */
+html, body {
+  overflow-x: hidden !important;
+}
+
+/* If any rule attempted to disable the marquee (e.g. .header.no-marquee h1),
+   this forces the animation active. */
+.header.no-marquee h1 {
+  animation: header-marquee 12s linear infinite !important;
+  white-space: nowrap !important;
+}
+
+/* --- Prevent page-level vertical scroll; enable internal .content scrolling --- */
+html, body {
+  height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important; /* hide browser vertical scroll */
+}
+
+/* Ensure container fills viewport exactly and doesn't force page scroll */
+.container {
+  /* width unchanged */
+  width: 100%;
+  height: 100vh; /* fixed viewport height */
+  min-height: 0; /* allow internal flex children to size correctly */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make main content scroll internally */
+.content {
+  flex: 1 1 auto;
+  overflow-y: auto; /* internal vertical scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep modals fixed and not contributing to layout height */
+#imageModal,
+[role="dialog"] {
+  position: fixed !important;
+  inset: 0;
+}
+
+/* Small safety: ensure large background attachments don't create extra height */
+#home {
+  background-attachment: scroll; /* avoid fixed background causing layout issues on some devices */
+}
+
+/* --- End: internal scroll layout --- */
+
+/* Results table styling (GPA / CGPA */
+.results-table {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+.results-table thead {
+  background: linear-gradient(90deg,#667eea,#764ba2);
+  color: #fff;
+}
+.results-table th, .results-table td {
+  padding: 14px 18px;
+  text-align: center;
+  border-bottom: 1px solid #eef2ff;
+  font-weight: 600;
+}
+.results-table tbody tr {
+  background: #ffffff;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s;
+  cursor: default;
+}
+.results-table tbody tr:hover {
+  background: linear-gradient(90deg,#f7f8ff,#eef4ff);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(102,126,234,0.08);
+}
+
+/* Header visibility tweak to ensure contact line remains visible */
+.header {
+  /* ensure sufficient vertical space without changing layout elsewhere */
+  padding-top: 28px !important;
+  padding-bottom: 44px !important;
+}
+.header p {
+  position: relative;
+  z-index: 3;
+  margin: 6px 0 0 0;
+  color: #ffffff;
+}
+
+/* --- Header: fixed height, centered content, clipped marquee, responsive tweaks --- */
+.header {
+  background: linear-gradient(150deg,#1e3c72 0%,#764ba2 100%) !important;
+  color: white !important;
+  height: 140px;                 /* fixed, consistent header height */
+  padding: 0 30px !important;    /* horizontal padding kept */
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;       /* vertical center */
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  overflow: hidden;              /* clip animated heading */
+  position: relative;
+  z-index: 2;
+}
+
+/* marquee heading kept but constrained */
+.header h1 {
+  font-size: 2.4rem;
+  margin: 0;
+  line-height: 1.05;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  display: block;
+  white-space: nowrap;
+  max-width: 94%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: header-marquee 12s linear infinite;
+  will-change: transform;
+}
+
+/* allow pages to opt-out: add .no-marquee to header to stop animation */
+.header.no-marquee h1 {
+  animation: none !important;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* contact line styling (always visible, clipped if too long) */
+.header p {
+  margin: 4px 0 0 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #fff;
+  z-index: 3;
+  max-width: 96%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Header sizing & spacing overrides (increase font, gaps, responsive) --- */
+.header {
+  height: 180px !important;
+  padding: 12px 40px !important;
+  gap: 8px !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.header h1 {
+  font-size: 3rem !important;       /* larger main heading */
+  margin: 0 0 8px 0 !important;
+  line-height: 1.02 !important;
+  animation-duration: 10s !important; /* a bit slower for large text */
+  max-width: 96% !important;
+}
+
+.header p {
+  font-size: 1.05rem !important;    /* slightly larger contact line */
+  margin: 6px 0 0 0 !important;
+  line-height: 1.25 !important;
+  max-width: 98% !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .header { height: 160px !important; padding: 10px 30px !important; }
+  .header h1 { font-size: 2.4rem !important; }
+  .header p  { font-size: 1rem !important; }
+}
+@media (max-width: 768px) {
+  .header { height: 140px !important; padding: 10px 20px !important; }
+  .header h1 { font-size: 2rem !important; }
+  .header p  { font-size: 0.95rem !important; }
+}
+@media (max-width: 480px) {
+  .header { height: 120px !important; padding: 8px 12px !important; }
+  .header h1 { font-size: 1.5rem !important; }
+  .header p  { font-size: 0.9rem !important; white-space: nowrap; }
+}
+/* --- End overrides --- */
+
+/* Final header / nav spacing overrides to fix visibility and marquee size */
+.header {
+  height: auto !important;
+  min-height: 120px !important;     /* consistent header area */
+  padding: 18px 30px !important;    /* vertical space for heading + contact line */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  z-index: 10 !important;
+}
+
+.header h1 {
+  font-size: 2.2rem !important;     /* reduce marquee font-size */
+  margin: 0 !important;
+  line-height: 1.05 !important;
+  max-width: 94% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  animation-duration: 14s !important; /* slower, smoother marquee */
+  animation-timing-function: linear !important;
+}
+
+.header p {
+  font-size: 1rem !important;
+  margin: 6px 0 0 0 !important;
+  line-height: 1.25 !important;
+  max-width: 96% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  z-index: 11 !important; /* keep contact line above nav */
+}
+
+/* Add clear spacing between header and nav so nav won't overlap contact line */
+.nav-buttons {
+  margin-top: 8px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Small-screen adjustments */
+@media (max-width: 768px) {
+  .header { min-height: 110px !important; padding: 14px 20px !important; }
+  .header h1 { font-size: 1.9rem !important; max-width: 92% !important; }
+  .header p  { font-size: 0.95rem !important; }
+  .nav-buttons { margin-top: 6px !important; }
+}
+@media (max-width: 480px) {
+  .header { min-height: 100px !important; padding: 10px 12px !important; }
+  .header h1 { font-size: 1.35rem !important; max-width: 90% !important; }
+  .header p  { font-size: 0.9rem !important; white-space: nowrap !important; }
+  .nav-buttons { margin-top: 6px !important; }
+}
+
+/* Make datetime / music bar span the full viewport as a banner */
+.datetime-music-bar {
+  /* span edge-to-edge while staying inside document flow */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  /* banner visuals */
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(135deg,#1e3c72 0%,#764ba2 100%);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+/* left: time/date - keep compact and readable */
+.datetime-display {
+  flex: 0 0 auto;
+  min-width: 160px;
+  color: #fff;
+  text-align: left;
+}
+
+/* center: music controls group — centered within banner */
+.music-player {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center controls horizontally */
+  gap: 16px;
+  background: rgba(255,255,255,0.08);
+  padding: 10px 18px;
+  border-radius: 999px;
+  max-width: 900px;
+  margin: 0 16px;
+  box-sizing: border-box;
+}
+
+/* keep controls compact and title truncating if needed */
+.music-controls { display:flex; gap:10px; align-items:center; }
+.music-info { color:#fff; font-weight:600; max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* right: volume control stays compact */
+.volume-control { flex: 0 0 auto; display:flex; align-items:center; gap:10px; }
+
+/* responsive: stack/break gracefully on narrow screens */
+@media (max-width: 880px) {
+  .datetime-music-bar { padding: 12px 18px; gap:10px; }
+  .music-player { max-width: 100%; margin: 0 8px; padding:8px 12px; }
+  .datetime-display { min-width: 120px; font-size: .95rem; }
+  .music-info { max-width: 140px; font-size: .95rem; }
+  .volume-control { display:flex; gap:8px; }
+}
+
+@media (max-width: 520px) {
+  .datetime-music-bar { flex-direction: column; align-items: stretch; gap:10px; padding:10px; width:100vw; }
+  .datetime-display { order: 0; text-align:center; min-width:0; }
+  .music-player { order: 1; justify-content:center; margin:0 auto; }
+  .volume-control { order: 2; justify-content:center; }
+  .music-info { max-width: 100px; }
+}
+
+/* --- Banner + background + no-page-scroll overrides --- */
+:root {
+  --top-banner-height: 84px; /* adjust if you change the banner size */
+}
+
+/* Make datetime/music bar an edge-to-edge banner with a fixed visual height */
+.datetime-music-bar {
+  min-height: var(--top-banner-height);
+  height: var(--top-banner-height);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 12px 40px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 16px;
+  z-index: 5;
+}
+
+/* Ensure the bar children remain aligned and compact */
+.datetime-display { min-width: 160px; flex: 0 0 auto; text-align: left; }
+.music-player    { flex: 1 1 auto; justify-content: center; max-width: 900px; margin: 0 16px; }
+
+/* Shift the #home background so the visible image starts below the banner and fill the area */
+#home {
+  background-image: url('mountain.jpg') !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-position: center calc(var(--top-banner-height)); /* image appears starting under the banner */
+  min-height: calc(100vh - var(--top-banner-height)); /* ensure it fills viewport below the banner */
+}
+
+/* Disable page-level vertical scroll and allow internal content scrolling only */
+html, body {
+  height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important; /* hide browser scrollbar */
+}
+
+/* Keep main content scrollable inside the layout (prevents weird page scroll) */
+.container { height: 100vh; min-height: 0; }
+.content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Small-screen adjustments so banner/background behave well on mobile */
+@media (max-width: 768px) {
+  :root { --top-banner-height: 96px; }
+  #home { background-position: center calc(var(--top-banner-height)); min-height: calc(100vh - var(--top-banner-height)); }
+  .datetime-music-bar { padding: 10px 18px; height: var(--top-banner-height); }
+}
+@media (max-width: 480px) {
+  :root { --top-banner-height: 110px; }
+  #home { background-position: center calc(var(--top-banner-height)); min-height: calc(100vh - var(--top-banner-height)); }
+  .datetime-music-bar { padding: 8px 12px; height: var(--top-banner-height); flex-direction: column; gap:8px; }
+}
+
+/* Final: prevent page-level vertical scrolling; enable internal content scroll */
+html, body {
+  height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important; /* disable browser vertical scrollbar */
+}
+
+.container {
+  width: 100%;
+  height: 100vh !important; /* ensure container exactly fills viewport */
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important; /* prevent container from creating page scroll */
+}
+
+/* Main content scrolls internally */
+.content {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 20px; /* avoid layout shift when scrollbar appears inside content */
+}
+
+/* Safety: prevent oversized elements from growing page height */
+img, video, .gallery-img, .family-photo, .profile-image-card {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* If some element has margins that push beyond container, limit them */
+* {
+  box-sizing: border-box !important;
+}
+
+/* Small-screen tweak to keep layout usable */
+@media (max-width: 480px) {
+  .content { padding-right: 12px; }
+}
