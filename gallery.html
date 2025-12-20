@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Family - Khairil Iman</title>
+  <title>Gallery - Khairil Iman</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,45 +17,115 @@
       <a class="nav-btn" href="skills.html">Skills</a>
       <a class="nav-btn" href="exp.html">Experience</a>
       <a class="nav-btn" href="education.html">Education</a>
-      <a class="nav-btn active" href="family.html">Family</a>
-      <a class="nav-btn" href="gallery.html">Gallery</a>
+      <a class="nav-btn" href="family.html">Family</a>
+      <a class="nav-btn active" href="gallery.html">Gallery</a>
     </nav>
 
     <main class="content">
-      <h2 class="section-title">My Family</h2>
-      <div class="family-grid">
-        <!-- semantic figures with accessible focus and consistent sizing -->
-        <figure class="family-card" tabindex="0" role="group" aria-label="Roslan - Father">
-          <img src="BAPAK.jpg" alt="Roslan - Father" class="family-photo">
-          <figcaption>
-            <h3>ROSLAN</h3>
-            <p>Father</p>
-          </figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Marina - Mother">
-          <img src="MAK.jpg" alt="Marina - Mother" class="family-photo">
-          <figcaption><h3>MARINA</h3><p>Mother</p></figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Khairul Izad - Brother">
-          <img src="BADER.jpg" alt="Khairul Izad - Brother" class="family-photo">
-          <figcaption><h3>KHAIRUL IZAD</h3><p>Brother</p></figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Intan Eiryani Safia - Sister">
-          <img src="KAK.jpg" alt="Intan Eiryani Safia - Sister" class="family-photo">
-          <figcaption><h3>INTAN EIRYANI SAFIA</h3><p>Sister</p></figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Milo - Cat">
-          <img src="MILO.jpg" alt="Milo - Cat" class="family-photo">
-          <figcaption><h3>MILO</h3><p>My first cat</p></figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Bebo - Cat">
-          <img src="BEBO.jpg" alt="Bebo - Cat" class="family-photo">
-          <figcaption><h3>BEBO</h3><p>My second cat</p></figcaption>
-        </figure>
-        <figure class="family-card" tabindex="0" role="group" aria-label="Family picture">
-          <img src="fam.jpg" alt="Family picture" class="family-photo">
-          <figcaption><h3>FAMILY</h3><p>My family picture</p></figcaption>
-        </figure>
+      <h2 class="section-title">My Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openImage('beach.jpg')">
+            <img src="beach.jpg" alt="Gallery Image 1" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 1</h3>
+                <p>18<sup>th</sup>.11.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('sand.jpg')">
+            <img src="sand.jpg" alt="Gallery Image 2" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 2</h3>
+                <p>24<sup>th</sup>.1.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA9.jpg')">
+            <img src="GAMBA9.jpg" alt="Gallery Image 9" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 9</h3>
+                <p>25<sup>th</sup>.9.2025</p>
+            </div>
+        </div>
+
+        <!-- Video items: replace 'video1.mp4', 'video2.mp4', 'video3.mp4' with your actual files -->
+        <div class="gallery-item">
+            <video class="gallery-img" controls>
+                <source src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="gallery-overlay">
+                <h3>Video 1</h3>
+                <p>Moment 1</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <video class="gallery-img" controls>
+                <source src="video2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="gallery-overlay">
+                <h3>Video 2</h3>
+                <p>Moment 2</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <video class="gallery-img" controls>
+                <source src="video3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="gallery-overlay">
+                <h3>Video 3</h3>
+                <p>Moment 3</p>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="gallery-overlay">
+                <h3>Memory 4</h3>
+                <p>17<sub>th</sub>.4.2024</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('flower.jpg')">
+            <img src="flower.jpg" alt="Gallery Image 5" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 5</h3>
+                <p>16<sub>th</sub>.2.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA6.jpg')">
+            <img src="GAMBA6.jpg" alt="Gallery Image 6" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 6</h3>
+                <p>10<sub>th</sub>.6.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA7.jpg')">
+            <img src="GAMBA7.jpg" alt="Gallery Image 7" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 7</h3>
+                <p>14<sup>th</sup>.10.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA8.jpg')">
+            <img src="GAMBA8.jpg" alt="Gallery Image 8" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 8</h3>
+                <p>18<sup>th</sup>.11.2025</p>
+            </div>
+        </div>
+        <div class="gallery-item" onclick="openImage('GAMBA9.jpg')">
+            <img src="GAMBA9.jpg" alt="Gallery Image 9" class="gallery-img">
+            <div class="gallery-overlay">
+                <h3>Memory 9</h3>
+                <p>25<sup>th</sup>.9.2025</p>
+            </div>
+        </div>
+      </div>
+      <!-- Modal for viewing images -->
+      <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center;">
+          <span onclick="closeImage()" style="position:absolute; top:20px; right:40px; color:#fff; font-size:40px; cursor:pointer;">&times;</span>
+          <img id="modalImage" style="max-width:90%; max-height:90%; object-fit:contain;">
       </div>
     </main>
   </div>
