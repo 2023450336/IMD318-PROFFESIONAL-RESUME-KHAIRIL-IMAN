@@ -34,7 +34,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 }
 
 /* Nav (restored look from RESUME.html) */
-.nav-buttons{display:flex;justify-content:center;gap:0;background:#f8f9fa;padding:0;flex-wrap:wrap}
+.nav-buttons{display:flex;justify-content:center;gap:0;background:#f8f9fa;padding:0;flex-wrap:wrap;position:relative;z-index:20;pointer-events:auto}
 .nav-btn{flex:1;min-width:50px;padding:7px;background:#e9ecef;border:none;font-size:1.1em;font-weight:600;cursor:pointer;transition:all .5s;color:#495057;position:relative}
 .nav-btn:hover{background:#dee2e6}
 .nav-btn.active{background:black;color:#667eea}
@@ -610,7 +610,8 @@ html, body {
 .nav-buttons {
   margin-top: 8px !important;
   position: relative !important;
-  z-index: 2 !important;
+  z-index: 9999 !important; /* keep nav above header/overlays */
+  pointer-events: auto !important;
 }
 
 /* Small-screen adjustments */
@@ -618,13 +619,13 @@ html, body {
   .header { min-height: 110px !important; padding: 14px 20px !important; }
   .header h1 { font-size: 1.9rem !important; max-width: 92% !important; }
   .header p  { font-size: 0.95rem !important; }
-  .nav-buttons { margin-top: 6px !important; }
+  .nav-buttons { margin-top: 6px !important; position: relative !important; z-index: 9999 !important; pointer-events: auto !important; }
 }
 @media (max-width: 480px) {
   .header { min-height: 100px !important; padding: 10px 12px !important; }
   .header h1 { font-size: 1.35rem !important; max-width: 90% !important; }
   .header p  { font-size: 0.9rem !important; white-space: nowrap !important; }
-  .nav-buttons { margin-top: 6px !important; }
+  .nav-buttons { margin-top: 6px !important; position: relative !important; z-index: 9999 !important; pointer-events: auto !important; }
 }
 
 /* Make datetime / music bar span the full viewport as a banner */
@@ -793,5 +794,3 @@ img, video, .gallery-img, .family-photo, .profile-image-card {
 @media (max-width: 480px) {
   .content { padding-right: 12px; }
 }
-
-
