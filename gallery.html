@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Gallery - Khairil Iman</title>
+  <title>Family - Khairil Iman</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,104 +15,50 @@
     <nav class="nav-buttons">
       <a class="nav-btn" href="index.html">Home</a>
       <a class="nav-btn" href="skills.html">Skills</a>
+      <a class="nav-btn" href="exp.html">Experience</a>
       <a class="nav-btn" href="education.html">Education</a>
-      <a class="nav-btn" href="family.html">Family</a>
-      <a class="nav-btn active" href="gallery.html">Gallery</a>
+      <a class="nav-btn active" href="family.html">Family</a>
+      <a class="nav-btn" href="gallery.html">Gallery</a>
     </nav>
 
     <main class="content">
-      <h2 class="section-title">My Gallery</h2>
-      <div class="gallery-grid">
-        <!-- use semantic figure with keyboard support and lazy loading -->
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 1" onclick="openImage('beach.jpg')" onkeydown="if(event.key==='Enter'){openImage('beach.jpg')}">
-          <img src="beach.jpg" class="gallery-img" alt="Memory 1 - beach" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 1</h3><p>18th.11.2025</p></figcaption>
+      <h2 class="section-title">My Family</h2>
+      <div class="family-grid">
+        <!-- semantic figures with accessible focus and consistent sizing -->
+        <figure class="family-card" tabindex="0" role="group" aria-label="Roslan - Father">
+          <img src="BAPAK.jpg" alt="Roslan - Father" class="family-photo">
+          <figcaption>
+            <h3>ROSLAN</h3>
+            <p>Father</p>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 2" onclick="openImage('sand.jpg')" onkeydown="if(event.key==='Enter'){openImage('sand.jpg')}">
-          <img src="sand.jpg" class="gallery-img" alt="Memory 2 - sand" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 2</h3><p>24th.1.2025</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Marina - Mother">
+          <img src="MAK.jpg" alt="Marina - Mother" class="family-photo">
+          <figcaption><h3>MARINA</h3><p>Mother</p></figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 3" onclick="openImage('GAMBA3.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA3.jpg')}">
-          <img src="GAMBA3.jpg" class="gallery-img" alt="Memory 3" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 3</h3><p>17th.4.2024</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Khairul Izad - Brother">
+          <img src="BADER.jpg" alt="Khairul Izad - Brother" class="family-photo">
+          <figcaption><h3>KHAIRUL IZAD</h3><p>Brother</p></figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 4" onclick="openImage('GAMBA4.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA4.jpg')}">
-          <img src="GAMBA4.jpg" class="gallery-img" alt="Memory 4" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 4</h3><p>17th.4.2024</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Intan Eiryani Safia - Sister">
+          <img src="KAK.jpg" alt="Intan Eiryani Safia - Sister" class="family-photo">
+          <figcaption><h3>INTAN EIRYANI SAFIA</h3><p>Sister</p></figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 5" onclick="openImage('flower.jpg')" onkeydown="if(event.key==='Enter'){openImage('flower.jpg')}">
-          <img src="flower.jpg" class="gallery-img" alt="Memory 5 - flower" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 5</h3><p>16th.2.2025</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Milo - Cat">
+          <img src="MILO.jpg" alt="Milo - Cat" class="family-photo">
+          <figcaption><h3>MILO</h3><p>My first cat</p></figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 6" onclick="openImage('GAMBA6.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA6.jpg')}">
-          <img src="GAMBA6.jpg" class="gallery-img" alt="Memory 6" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 6</h3><p>10th.6.2025</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Bebo - Cat">
+          <img src="BEBO.jpg" alt="Bebo - Cat" class="family-photo">
+          <figcaption><h3>BEBO</h3><p>My second cat</p></figcaption>
         </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 7" onclick="openImage('GAMBA7.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA7.jpg')}">
-          <img src="GAMBA7.jpg" class="gallery-img" alt="Memory 7" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 7</h3><p>14th.10.2025</p></figcaption>
-        </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 8" onclick="openImage('GAMBA8.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA8.jpg')}">
-          <img src="GAMBA8.jpg" class="gallery-img" alt="Memory 8" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 8</h3><p>18th.11.2025</p></figcaption>
-        </figure>
-        <figure class="gallery-item" tabindex="0" role="button" aria-label="Open Memory 9" onclick="openImage('GAMBA9.jpg')" onkeydown="if(event.key==='Enter'){openImage('GAMBA9.jpg')}">
-          <img src="GAMBA9.jpg" class="gallery-img" alt="Memory 9" loading="lazy">
-          <figcaption class="gallery-overlay"><h3>Memory 9</h3><p>25th.9.2025</p></figcaption>
-        </figure>
-        <!-- Video items (added) -->
-        <figure class="gallery-item video-item" tabindex="0" role="button" aria-label="Play Video 1" onclick="openVideo('video1.mp4')" onkeydown="if(event.key==='Enter'){openVideo('video1.mp4')}">
-          <video class="gallery-img" src="video1.mp4" muted preload="metadata"></video>
-          <figcaption class="gallery-overlay"><h3>Video 1</h3><p>01.01.2025</p></figcaption>
-        </figure>
-        <figure class="gallery-item video-item" tabindex="0" role="button" aria-label="Play Video 2" onclick="openVideo('video2.mp4')" onkeydown="if(event.key==='Enter'){openVideo('video2.mp4')}">
-          <video class="gallery-img" src="video2.mp4" muted preload="metadata"></video>
-          <figcaption class="gallery-overlay"><h3>Video 2</h3><p>02.02.2025</p></figcaption>
-        </figure>
-        <figure class="gallery-item video-item" tabindex="0" role="button" aria-label="Play Video 3" onclick="openVideo('video3.mp4')" onkeydown="if(event.key==='Enter'){openVideo('video3.mp4')}">
-          <video class="gallery-img" src="video3.mp4" muted preload="metadata"></video>
-          <figcaption class="gallery-overlay"><h3>Video 3</h3><p>03.03.2025</p></figcaption>
+        <figure class="family-card" tabindex="0" role="group" aria-label="Family picture">
+          <img src="fam.jpg" alt="Family picture" class="family-photo">
+          <figcaption><h3>FAMILY</h3><p>My family picture</p></figcaption>
         </figure>
       </div>
     </main>
   </div>
-
-  <!-- Modal -->
-  <div id="imageModal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; display:none; justify-content:center; align-items:center;">
-    <button onclick="closeImage()" aria-label="Close image" style="position:absolute; top:20px; right:40px; color:#fff; font-size:40px; cursor:pointer; background:transparent; border:none;">&times;</button>
-    <img id="modalImage" style="max-width:90%; max-height:90%; object-fit:contain;" alt="Enlarged gallery image">
-  </div>
-
-  <!-- Video Modal (added) -->
-  <div id="videoModal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:1100; justify-content:center; align-items:center;">
-    <button onclick="closeVideo()" aria-label="Close video" style="position:absolute; top:16px; right:30px; color:#fff; font-size:36px; cursor:pointer; background:transparent; border:none;">&times;</button>
-    <video id="modalVideo" controls style="max-width:90%; max-height:90%; background:#000;" aria-label="Playing video"></video>
-  </div>
-
   <script src="scripts.js"></script>
-  <script>
-    // Open video in modal and autoplay
-    function openVideo(src){
-      const modal = document.getElementById('videoModal');
-      const vid = document.getElementById('modalVideo');
-      vid.src = src;
-      vid.currentTime = 0;
-      vid.play().catch(()=>{ /* autoplay may be blocked; still show modal */ });
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden','false');
-    }
-    function closeVideo(){
-      const modal = document.getElementById('videoModal');
-      const vid = document.getElementById('modalVideo');
-      vid.pause();
-      vid.src = '';
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden','true');
-    }
-    // close when clicking outside video
-    document.getElementById('videoModal').addEventListener('click', function(e){
-      if(e.target === this) closeVideo();
-    });
-  </script>
 </body>
 </html>
