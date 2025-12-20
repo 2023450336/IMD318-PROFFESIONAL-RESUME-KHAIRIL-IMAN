@@ -109,7 +109,28 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 .education-logo{width:90px;height:90px;float:right;border-radius:12px;object-fit:contain;background:white;padding:12px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
 .education-item .year{color:#764ba2;font-weight:bold;font-size:1.2em;margin-bottom:12px;display:inline-block;background:#e9ecef;padding:8px 20px;border-radius:25px}
 .education-item .location{color:#666;font-weight:600;margin-bottom:15px;font-size:1.05em}
-.education-item p{color:#666;line-height:1.8;font-size:1.05em}
+education-item p{color:#666;line-height:1.8;font-size:1.05em}
+
+/* Experience */
+.experience-timeline{position:relative;padding-left:50px}
+.experience-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#667eea,#764ba2)}
+.experience-item{background:#fff;padding:30px;border-radius:16px;margin-bottom:30px;position:relative;transition:transform .3s,box-shadow .3s}
+.experience-item:hover{transform:translateX(12px);box-shadow:0 12px 30px rgba(102,126,234,.15)}
+.experience-item::before{content:'';position:absolute;left:-58px;top:28px;width:18px;height:18px;border-radius:50%;background:#764ba2;border:5px solid white;box-shadow:0 0 0 3px #764ba2}
+.experience-item .year{color:#764ba2;font-weight:bold;font-size:1.05em;margin-bottom:10px;display:inline-block;background:#f1f3f5;padding:6px 14px;border-radius:20px}
+.experience-item h3{margin:6px 0 8px;color:#333;font-size:1.25em}
+.experience-item .company{color:#667eea;font-weight:700;font-size:1em}
+.experience-item .location{color:#666;font-weight:600;margin-bottom:12px;font-size:0.95em}
+.experience-item p{color:#666;line-height:1.7;font-size:1em;margin-bottom:10px}
+.experience-item ul{margin-left:18px;color:#555}
+@media(max-width:768px){.experience-timeline{padding-left:30px}.experience-item::before{left:-38px}}
+
+/* Company logo / photo displayed inside experience items */
+.experience-logo{width:90px;height:90px;float:right;border-radius:12px;object-fit:cover;background:white;padding:8px;box-shadow:0 5px 15px rgba(0,0,0,.08);margin-left:18px}
+
+@media(max-width:768px){
+  .experience-logo{width:72px;height:72px;margin-left:12px;float:none;display:block;margin:0 auto 12px}
+}
 
 /* Family */
 .family-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1200px;margin:0 auto;justify-items:center}
@@ -772,3 +793,5 @@ img, video, .gallery-img, .family-photo, .profile-image-card {
 @media (max-width: 480px) {
   .content { padding-right: 12px; }
 }
+
+
